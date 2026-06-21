@@ -30,13 +30,13 @@ export default async function SchemeDetailsPage({ params }: { params: Promise<{ 
   }
 
   // Safely parse eligibility rules (it's JSONB in the DB, so it comes back as an object)
-  const eligibilityRules = typeof scheme.eligibility_criteria === 'object' && scheme.eligibility_criteria !== null 
-    ? Object.entries(scheme.eligibility_criteria) 
+  const eligibilityRules = typeof scheme.eligibility_criteria === 'object' && scheme.eligibility_criteria !== null
+    ? Object.entries(scheme.eligibility_criteria)
     : []
 
   // Ensure documents is an array
-  const requiredDocuments = Array.isArray(scheme.required_documents) 
-    ? scheme.required_documents 
+  const requiredDocuments = Array.isArray(scheme.required_documents)
+    ? scheme.required_documents
     : []
 
   return (
@@ -123,7 +123,7 @@ export default async function SchemeDetailsPage({ params }: { params: Promise<{ 
             <CardContent>
               {requiredDocuments.length > 0 ? (
                 <ul className="space-y-3">
-                  {requiredDocuments.map((doc, idx) => (
+                  {requiredDocuments.map((doc: string, idx: number) => (
                     <li key={idx} className="flex items-start gap-2">
                       <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
                       <span className="text-sm text-zinc-700">{doc}</span>
